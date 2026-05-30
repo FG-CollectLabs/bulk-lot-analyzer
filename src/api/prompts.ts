@@ -51,14 +51,19 @@ export const RETRY_INSTRUCTION =
 
 export function buildUserText(opts: {
   description: string
+  title?: string
+  askingPriceUsd?: number
+  marketplace?: string
   category?: string
   region?: string
   shippingUsd?: number
   targetMarginPct: number
 }): string {
-  const lines = [
-    `Seller description:\n${opts.description.trim() || '(none provided)'}`,
-  ]
+  const lines: string[] = []
+  if (opts.title)       lines.push(`Listing title: ${opts.title}`)
+  if (opts.marketplace) lines.push(`Marketplace: ${opts.marketplace}`)
+  if (opts.askingPriceUsd != null) lines.push(`Asking price (USD): ${opts.askingPriceUsd}`)
+  lines.push(`Seller description:\n${opts.description.trim() || '(none provided)'}`)
   if (opts.category)   lines.push(`Category hint: ${opts.category}`)
   if (opts.region)     lines.push(`Region: ${opts.region}`)
   if (opts.shippingUsd != null) lines.push(`Estimated shipping cost (USD): ${opts.shippingUsd}`)

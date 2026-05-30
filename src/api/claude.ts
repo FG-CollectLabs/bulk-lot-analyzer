@@ -45,6 +45,9 @@ export async function analyzeLot(args: AnalyzeArgs): Promise<AnalyzeOutcome> {
 
   const userText = buildUserText({
     description: args.description,
+    title: args.hints.title,
+    askingPriceUsd: args.hints.askingPriceUsd,
+    marketplace: args.hints.marketplace,
     category: args.hints.category,
     region: args.hints.region,
     shippingUsd: args.hints.shippingUsd,

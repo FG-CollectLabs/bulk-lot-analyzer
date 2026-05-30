@@ -29,6 +29,9 @@ export interface InputImage {
 }
 
 export interface InputHints {
+  title?: string
+  askingPriceUsd?: number
+  marketplace?: string
   category?: string
   region?: string
   shippingUsd?: number
@@ -45,4 +48,4 @@ export interface HistoryEntry {
   usage: { inputTokens: number; outputTokens: number; estCostUsd: number }
 }
 
-export type ModelChoice = 'claude-sonnet-4-6' | 'claude-opus-4-7'
+export type ModelChoice = 'claude-haiku-4-5-20251001' | 'claude-sonnet-4-6' | 'claude-opus-4-7'

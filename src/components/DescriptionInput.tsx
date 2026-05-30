@@ -1,5 +1,7 @@
 import { useAnalyzerStore } from '../store/useAnalyzerStore'
 
+const MARKETPLACES = ['eBay', 'Facebook Marketplace', 'Mercari', 'TCGPlayer', 'Whatnot', 'Other']
+
 export function DescriptionInput() {
   const description = useAnalyzerStore(s => s.description)
   const setDescription = useAnalyzerStore(s => s.setDescription)
@@ -8,6 +10,30 @@ export function DescriptionInput() {
 
   return (
     <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-2">
+        <input
+          value={hints.title ?? ''}
+          onChange={e => setHints({ ...hints, title: e.target.value || undefined })}
+          placeholder="Listing title"
+          className="bg-slate-900 border border-slate-700 rounded p-2 text-sm col-span-2"
+        />
+        <input
+          type="number"
+          value={hints.askingPriceUsd ?? ''}
+          onChange={e => setHints({ ...hints, askingPriceUsd: e.target.value ? Number(e.target.value) : undefined })}
+          placeholder="Asking price (USD)"
+          className="bg-slate-900 border border-slate-700 rounded p-2 text-sm"
+        />
+        <select
+          value={hints.marketplace ?? ''}
+          onChange={e => setHints({ ...hints, marketplace: e.target.value || undefined })}
+          className="bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-300"
+        >
+          <option value="">Marketplace…</option>
+          {MARKETPLACES.map(m => <option key={m} value={m}>{m}</option>)}
+        </select>
+      </div>
+
       <div>
         <label className="block text-sm text-slate-300 mb-1">Seller description</label>
         <textarea
@@ -15,7 +41,7 @@ export function DescriptionInput() {
           onChange={e => setDescription(e.target.value)}
           rows={6}
           className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-100"
-          placeholder="Paste the eBay listing description here..."
+          placeholder="Paste the listing description here..."
         />
       </div>
 

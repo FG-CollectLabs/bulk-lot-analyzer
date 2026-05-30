@@ -12,7 +12,7 @@ export interface PersistedSettings {
 }
 
 const DEFAULT_SETTINGS: PersistedSettings = {
-  model: 'claude-sonnet-4-6',
+  model: 'claude-haiku-4-5-20251001',
   targetMarginPct: 0.55,
   openingBidFloorUsd: 1,
 }

@@ -7,6 +7,7 @@ import type { ModelChoice } from '../types/analysis'
 
 interface SettingsState {
   apiKey: string | null
+  keyFromEnv: boolean
   model: ModelChoice
   targetMarginPct: number
   openingBidFloorUsd: number
@@ -20,14 +21,18 @@ interface SettingsState {
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   apiKey: null,
-  model: 'claude-sonnet-4-6',
+  keyFromEnv: false,
+  model: 'claude-haiku-4-5-20251001',
   targetMarginPct: 0.55,
   openingBidFloorUsd: 1,
   loaded: false,
 
   async load() {
-    const [key, s] = await Promise.all([getApiKey(), getSettings()])
-    set({ apiKey: key, ...s, loaded: true })
+    const [storedKey, s] = await Promise.all([getApiKey(), getSettings()])
+    const envKey = import.meta.env.VITE_ANTHROPIC_API_KEY as string | undefined
+    const apiKey = storedKey ?? envKey ?? null
+    const keyFromEnv = !storedKey && !!envKey
+    set({ apiKey, keyFromEnv, ...s, loaded: true })
   },
 
   async setKey(key) {

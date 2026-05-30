@@ -6,6 +6,7 @@ interface Props { open: boolean; onClose: () => void }
 
 export function SettingsModal({ open, onClose }: Props) {
   const apiKey = useSettingsStore(s => s.apiKey)
+  const keyFromEnv = useSettingsStore(s => s.keyFromEnv)
   const model = useSettingsStore(s => s.model)
   const targetMarginPct = useSettingsStore(s => s.targetMarginPct)
   const openingBidFloorUsd = useSettingsStore(s => s.openingBidFloorUsd)
@@ -24,7 +25,11 @@ export function SettingsModal({ open, onClose }: Props) {
 
         <div>
           <label className="block text-xs uppercase text-slate-400 mb-1">Claude API key</label>
-          {apiKey ? (
+          {keyFromEnv ? (
+            <div className="bg-slate-800 rounded p-2">
+              <span className="text-emerald-400 text-sm">Pre-configured (build environment)</span>
+            </div>
+          ) : apiKey ? (
             <div className="flex items-center justify-between bg-slate-800 rounded p-2">
               <span className="text-emerald-400 text-sm">Key stored (sk-…{apiKey.slice(-4)})</span>
               <button onClick={clearKey} className="text-rose-400 text-xs hover:underline">Clear</button>
@@ -54,7 +59,8 @@ export function SettingsModal({ open, onClose }: Props) {
             onChange={e => update({ model: e.target.value as ModelChoice })}
             className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-sm"
           >
-            <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (default, ~$0.04/lot)</option>
+            <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5 (default, ~$0.003/lot)</option>
+            <option value="claude-sonnet-4-6">Claude Sonnet 4.6 (~$0.04/lot)</option>
             <option value="claude-opus-4-7">Claude Opus 4.7 (~$0.18/lot)</option>
           </select>
         </div>
