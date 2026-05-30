@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, NavLink } from 'react-router-dom'
 import { Analyzer } from './pages/Analyzer'
 import { History } from './pages/History'
 import { useSettingsStore } from './store/useSettingsStore'
+import { AuthGate } from './components/AuthGate'
 
 function NavBar() {
   const cls = ({ isActive }: { isActive: boolean }) =>
@@ -20,12 +21,14 @@ export default function App() {
   useEffect(() => { load() }, [load])
 
   return (
-    <HashRouter>
-      <NavBar />
-      <Routes>
-        <Route path="/" element={<Analyzer />} />
-        <Route path="/history" element={<History />} />
-      </Routes>
-    </HashRouter>
+    <AuthGate>
+      <HashRouter>
+        <NavBar />
+        <Routes>
+          <Route path="/" element={<Analyzer />} />
+          <Route path="/history" element={<History />} />
+        </Routes>
+      </HashRouter>
+    </AuthGate>
   )
 }
